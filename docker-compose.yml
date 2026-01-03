@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  bank-statement-api:
+    build: .
+    ports:
+      - "8001:8001"
+    environment:
+      - CLAUDE_API_KEY=${CLAUDE_API_KEY}
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  bank-statement-frontend:
+    build: ./frontend
+    ports:
+      - "3001:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8001
+    env_file:
+      - ./frontend/.env
+    restart: unless-stopped
+    depends_on:
+      - bank-statement-api
+    stdin_open: true
+    tty: true
